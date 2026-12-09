@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SI-POTA Vokasi UGM Case Study | Aurell Achmad Madina Hartama</title>
+  <meta name="description" content="Full QA, System Gap Analysis &amp; Observability case study for SI-POTA Vokasi UGM Automated IoT Water Tank Monitoring System across DTEDI, DTK, and DLIKES.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="detail-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Aurell Achmad Madina Hartama | Overview">
+        <span class="monogram" aria-hidden="true">AMH</span>
+        <span class="brand-name">Aurell Hartama</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="delova.html">Delova WMS</a>
+        <a href="sipota.html" aria-current="page">SI-POTA IoT</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="assets/Aurell-Hartama-PMO-SA-Portfolio.pdf" download>
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 3v10M6.5 9.5L10 13l3.5-3.5M4 16h12"/>
+          </svg>
+          <span>Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container back-bar">
+      <a class="back-link" href="index.html">
+        <svg class="icon icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 10H4M9 5l-5 5 5 5"/>
+        </svg>
+        <span>Back to Overview</span>
+      </a>
+    </div>
+
+    <article id="case-sipota" class="section case-study">
+      <div class="container">
+        <header class="case-header">
+          <div class="case-title-block">
+            <h1>SI-POTA Vokasi UGM: Automated IoT Water Tank Monitoring System</h1>
+            <p class="case-subtitle">
+              System reliability gap auditing, automated hardware failure detection, resource-constrained observability architecture, and live production verification across three campus departments.
+            </p>
+          </div>
+          <dl class="meta-bar" aria-label="SI-POTA project metadata">
+            <div class="meta-cell">
+              <dt>Role</dt>
+              <dd>QA &amp; System Monitoring</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Timeline</dt>
+              <dd>Aug 2026 - Dec 2026</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Team &amp; Scope</dt>
+              <dd>16-member multidisciplinary team · Scope: DTEDI, DTK &amp; DLIKES</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Stack</dt>
+              <dd>Node.js/TypeScript · MQTT · Redis Stream · TimescaleDB · Docker · Prometheus · Grafana</dd>
+            </div>
+          </dl>
+        </header>
+
+        <!-- Explicit Scope of Ownership Callout -->
+        <div class="callout-box avoid-break">
+          <div class="callout-head">
+            <span class="status-pill status-neutral">Explicit Scope of Ownership</span>
+          </div>
+          <p>
+            Within a 16-member multidisciplinary capstone team monitoring campus water tanks across DTEDI, DTK, and DLIKES, backend teammates completed the core telemetry happy-path pipeline (MQTT ingestion, Redis Stream buffering, TimescaleDB batch writes, and REST/WebSocket APIs) early in the cycle. To avoid duplicating core CRUD work, I owned <strong>System Gap &amp; Reliability Analysis</strong>, <strong>Non-Functional Requirements (Failure Detection &amp; Observability)</strong>, <strong>Automated Verification</strong>, and <strong>Live Production API/Database Auditing</strong> before final deployment.
+          </p>
+        </div>
+
+        <!-- Dual 50-50 SA + PMO Lens -->
+        <div class="dual-lens mt-md">
+          <section class="lens-column">
+            <h2>System Analysis Lens</h2>
+            <ul class="structured-points">
+              <li>
+                <strong>SRS #46 Silent-Failure Gap Audit:</strong> Audited the existing backend architecture against the SRS and uncovered a critical edge case: when an STM32 ultrasonic node lost power or LoRa connectivity, telemetry stopped updating while device status remained stale, leaving campus facility operators unaware of hardware outages.
+              </li>
+              <li>
+                <strong>Device Watchdog Specification &amp; Delivery:</strong> Specified and implemented a periodic heartbeat-timeout watchdog service (<code>device-watchdog.ts</code>) that updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.
+              </li>
+              <li>
+                <strong>Telemetry &amp; Pipeline Instrumentation:</strong> Mapped failure modes across HTTP routes, WebSocket sessions, MQTT ingestion, Redis Stream backlog, duplicate LoRa packet filtering, and TimescaleDB batch write latency into Prometheus metrics (<code>metrics.ts</code>).
+              </li>
+              <li>
+                <strong>Live API &amp; TimescaleDB Verification:</strong> Executed read-only production audits via Postman and <code>psql</code> across <code>water_level_readings</code>, <code>sensor_nodes</code>, <code>users</code> (RBAC), and <code>audit_logs</code> to validate schema integrity and contract compliance.
+              </li>
+            </ul>
+          </section>
+
+          <section class="lens-column">
+            <h2>PMO / Risk &amp; Quality Governance Lens</h2>
+            <ul class="structured-points">
+              <li>
+                <strong>Preventing Product &amp; UI Redundancy:</strong> When asked to introduce Grafana, evaluated overlap with the existing Frontend operator dashboard and established a clear boundary: Frontend serves campus facility operators (tank levels &amp; device status), while Grafana/Prometheus serves technical infrastructure &amp; pipeline health.
+              </li>
+              <li>
+                <strong>Constraint-Aware VPS Governance:</strong> Designed the monitoring stack for a shared campus VPS with no dedicated DevOps team and restricted VPN policies. Configured an isolated <code>docker-compose.monitoring.yml</code> overlay with a <strong>256 MB RAM/container cap</strong>, <strong>7-day / 512 MB retention limit</strong>, and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel for Grafana).
+              </li>
+              <li>
+                <strong>Pre-Deployment Defect Catch &amp; Automated Gates:</strong> Caught and resolved a production <code>Dockerfile</code> crash-loop defect (missing <code>docs/openapi.yaml</code> copy) before handover, and gated both pull requests with <strong>33 automated verification tests</strong> (13 Watchdog + 20 Metrics, 100% passing).
+              </li>
+              <li>
+                <strong>Active Alerting Verification:</strong> Defined 5 Prometheus alert rules and empirically verified <code>BackendServiceDown</code> transitioning to <code>FIRING</code> during controlled outage testing.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- SRS & Architecture Gap Matrix -->
+        <section class="avoid-break mt-lg">
+          <h2>SRS &amp; Architecture Gap Analysis Matrix</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Gap / Operational Risk</th>
+                  <th scope="col">Analytical Trade-Off &amp; Decision</th>
+                  <th scope="col">Implemented Control &amp; Verified Proof</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Silent Hardware Disconnects</strong><br><span class="cell-sub">Gap against <code>SRS #46</code></span></td>
+                  <td>Passive ingestion cannot distinguish unchanged water levels from unplugged sensors. Added active server-side heartbeat expiry without altering STM32 firmware.</td>
+                  <td><code>device-watchdog.ts</code> + <strong>13/13</strong> unit tests; verified live marking <code>STM32-ATA</code> &amp; <code>STM32-GED</code> as <code>offline</code> while <code>STM32-DLIKES</code> stayed <code>active</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dashboard Scope Redundancy</strong><br><span class="cell-sub">Grafana vs. Frontend Web UI</span></td>
+                  <td>Rejected duplicating tank-level charts in Grafana; scoped Grafana strictly to runtime, API p95 latency, MQTT ingestion, Redis backlog, and batch-writer health.</td>
+                  <td>Auto-provisioned <strong>13-panel Grafana dashboard</strong> separated cleanly from campus operator UI; zero feature overlap.</td>
+                </tr>
+                <tr>
+                  <td><strong>Shared Campus VPS Constraints</strong><br><span class="cell-sub">Limited RAM · No DevOps · No Tailscale</span></td>
+                  <td>Avoided heavy agents on the shared host; isolated observability as an optional compose overlay with hard resource ceilings and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel).</td>
+                  <td><code>docker-compose.monitoring.yml</code> capped at <strong>256 MB RAM/container</strong>, <strong>7d / 512 MB</strong> Prometheus retention, and <strong>5 alert rules</strong> (<code>FIRING</code> verified).</td>
+                </tr>
+                <tr>
+                  <td><strong>Container &amp; Contract Reliability</strong><br><span class="cell-sub">Pre-deployment stability check</span></td>
+                  <td>Audited production Docker build and executed non-destructive API &amp; TimescaleDB read-only verification prior to milestone sign-off.</td>
+                  <td>Fixed missing <code>docs/openapi.yaml</code> in <code>Dockerfile</code>; <strong>20/20</strong> metrics tests pass; live Postman &amp; <code>psql</code> audit verified.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Inline SVG Architecture Diagram -->
+        <section class="diagram-panel avoid-break mt-lg" aria-labelledby="arch-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="arch-heading">Reliability &amp; Observability Integration Architecture</h2>
+              <p class="panel-caption">
+                Non-invasive integration of the Device Watchdog and resource-capped Prometheus/Grafana stack onto the existing SI-POTA telemetry pipeline.
+              </p>
+            </div>
+            <div class="legend-inline">
+              <span class="legend-chip"><span class="swatch swatch-base"></span>Core Team Pipeline</span>
+              <span class="legend-chip"><span class="swatch swatch-owned"></span>Owned Reliability &amp; Monitoring Layer</span>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram showing STM32 LoRa nodes across DTEDI, DTK, and DLIKES flowing through MQTT, Redis Stream, and Backend Worker into TimescaleDB and Frontend, with the owned Device Watchdog module and Prometheus plus 13-panel Grafana observability stack on the campus-private VPS.">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6D7A"/>
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F5C63"/>
+                </marker>
+              </defs>
+
+              <!-- Core Pipeline Group Band -->
+              <rect x="16" y="16" width="928" height="126" rx="6" fill="#F8FAFC" stroke="#DCE3EA" stroke-width="1.2"/>
+              <text x="32" y="38" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="#5A6D7A">EXISTING CORE IOT TELEMETRY PIPELINE (MULTI-TEAM)</text>
+
+              <!-- Node 1: STM32 -->
+              <rect x="32" y="54" width="160" height="68" rx="4" fill="#FFFFFF" stroke="#B7C5D0" stroke-width="1.2"/>
+              <text x="112" y="79" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F1B24">STM32 / LoRa Nodes</text>
+              <text x="112" y="97" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" fill="#3E515E">DTEDI · DTK · DLIKES</text>
+              <text x="112" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A6D7A">Ultrasonic Telemetry</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="192" y1="88" x2="226" y2="88" stroke="#5A6D7A" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+              <!-- Node 2: MQTT + Redis -->
+              <rect x="230" y="54" width="166" height="68" rx="4" fill="#FFFFFF" stroke="#B7C5D0" stroke-width="1.2"/>
+              <text x="313" y="79" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F1B24">MQTT &amp; Redis Stream</text>
+              <text x="313" y="97" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" fill="#3E515E">Ingestion &amp; Deduplication</text>
+              <text x="313" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A6D7A">Queue + Dead-Letter</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="396" y1="88" x2="430" y2="88" stroke="#5A6D7A" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+              <!-- Node 3: Backend API & Worker -->
+              <rect x="434" y="54" width="184" height="68" rx="4" fill="#FFFFFF" stroke="#B7C5D0" stroke-width="1.2"/>
+              <text x="526" y="79" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F1B24">Node.js API &amp; Worker</text>
+              <text x="526" y="97" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" fill="#3E515E">REST · WebSocket · Batch</text>
+              <text x="526" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A6D7A">/api/* · /ws · /metrics</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="618" y1="74" x2="660" y2="74" stroke="#5A6D7A" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+              <line x1="618" y1="102" x2="660" y2="102" stroke="#5A6D7A" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+              <!-- Node 4a: TimescaleDB -->
+              <rect x="664" y="50" width="128" height="36" rx="4" fill="#FFFFFF" stroke="#B7C5D0" stroke-width="1.2"/>
+              <text x="728" y="72" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="600" fill="#0F1B24">TimescaleDB</text>
+
+              <!-- Node 4b: Campus Operator UI -->
+              <rect x="664" y="92" width="128" height="36" rx="4" fill="#FFFFFF" stroke="#B7C5D0" stroke-width="1.2"/>
+              <text x="728" y="114" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="600" fill="#0F1B24">Operator Web UI</text>
+
+              <!-- Operator Note -->
+              <line x1="792" y1="110" x2="824" y2="110" stroke="#5A6D7A" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+              <rect x="828" y="88" width="102" height="44" rx="4" fill="#F1F5F7" stroke="#CBD5DE" stroke-width="1.1"/>
+              <text x="879" y="107" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="#0F1B24">Campus Staff</text>
+              <text x="879" y="122" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" fill="#3E515E">Water &amp; Alerts</text>
+
+              <!-- Owned Reliability & Observability Layer -->
+              <rect x="16" y="168" width="928" height="146" rx="6" fill="#E8F3F4" stroke="#0F5C63" stroke-width="1.4"/>
+              <text x="32" y="191" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="#0F5C63">OWNED RELIABILITY, OBSERVABILITY &amp; VERIFICATION LAYER</text>
+
+              <!-- Owned 1: Device Watchdog -->
+              <rect x="32" y="206" width="280" height="90" rx="4" fill="#FFFFFF" stroke="#0F5C63" stroke-width="1.5"/>
+              <text x="45" y="228" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F5C63">Device Watchdog Service (SRS #46)</text>
+              <text x="45" y="247" font-family="Public Sans, sans-serif" font-size="10.5" fill="#0F1B24">Checks gateway &amp; node heartbeats periodically.</text>
+              <text x="45" y="264" font-family="Public Sans, sans-serif" font-size="10.5" fill="#3E515E">Updates DB status offline, logs warn, pushes WS.</text>
+              <text x="45" y="283" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0D6846">13/13 automated tests · Verified live on STM32</text>
+
+              <!-- Owned 2: Prometheus -->
+              <rect x="334" y="206" width="294" height="90" rx="4" fill="#FFFFFF" stroke="#0F5C63" stroke-width="1.5"/>
+              <text x="347" y="228" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F5C63">Prometheus &amp; 5 Alert Rules</text>
+              <text x="347" y="247" font-family="Public Sans, sans-serif" font-size="10.5" fill="#0F1B24">Scrapes /metrics (HTTP p95, MQTT, Redis, DB).</text>
+              <text x="347" y="264" font-family="Public Sans, sans-serif" font-size="10.5" fill="#3E515E">256 MB/container · 7d / 512 MB · 127.0.0.1 bind.</text>
+              <text x="347" y="283" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0D6846">20/20 metrics tests · FIRING alert verified</text>
+
+              <!-- Owned 3: Grafana + Campus VPS -->
+              <rect x="650" y="206" width="278" height="90" rx="4" fill="#FFFFFF" stroke="#0F5C63" stroke-width="1.5"/>
+              <text x="663" y="228" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#0F5C63">13-Panel Grafana (Campus VPS)</text>
+              <text x="663" y="247" font-family="Public Sans, sans-serif" font-size="10.5" fill="#0F1B24">Auto-provisioned runtime &amp; pipeline telemetry.</text>
+              <text x="663" y="264" font-family="Public Sans, sans-serif" font-size="10.5" fill="#3E515E">Campus-private VPS / SSH tunnel; 256 MB cap.</text>
+              <text x="663" y="283" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F5C63">docker-compose.monitoring.yml · Campus VPS</text>
+
+              <!-- Connectors between core & owned -->
+              <path d="M 172 206 L 172 156 L 474 156 L 474 126" fill="none" stroke="#0F5C63" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-teal)"/>
+              <path d="M 526 122 L 526 202" fill="none" stroke="#0F5C63" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+              <line x1="628" y1="251" x2="646" y2="251" stroke="#0F5C63" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Before vs After Reliability Transformation -->
+        <section class="avoid-break mt-lg">
+          <h2>System Reliability Transformation (Before vs. After)</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Reliability Dimension</th>
+                  <th scope="col">Before Audit</th>
+                  <th scope="col">After Implementation (Merged &amp; Live on Campus VPS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Disconnected IoT Sensor Detection</strong></td>
+                  <td>Silent failure: stale last reading remained visible; status never transitioned to <code>offline</code>.</td>
+                  <td>Automated Watchdog updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.</td>
+                </tr>
+                <tr>
+                  <td><strong>Backend &amp; Pipeline Visibility</strong></td>
+                  <td>No runtime metrics, no Redis queue monitoring, no API p95 latency tracking, and no service-down alerts.</td>
+                  <td>13-panel auto-provisioned Grafana dashboard + 5 Prometheus alerting rules with a 256 MB RAM/container cap.</td>
+                </tr>
+                <tr>
+                  <td><strong>Deployment Readiness &amp; Evidence</strong></td>
+                  <td>Container crash-loop risk from missing OpenAPI spec file; no consolidated live DB/API verification record.</td>
+                  <td>Fixed <code>Dockerfile</code>, passed 33/33 automated tests, and completed sanitized live API &amp; TimescaleDB audit.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Sanitized Production Verification Artifacts (SI-POTA) -->
+        <section class="artifacts-block mt-lg">
+          <h2>Sanitized Live Production Verification Evidence</h2>
+          <p class="section-body">
+            Captured during live testing and read-only campus VPS verification. All sensitive tokens, internal network IPs, SSH usernames, and legacy service identifiers have been excluded or redacted. <span class="no-print">Select any artifact to inspect at full resolution.</span>
+          </p>
+
+          <div class="evidence-grid">
+            <figure class="evidence-card avoid-break">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-grafana-up.png" data-caption="SI-POTA: Auto-Provisioned 13-Panel Grafana Dashboard showing Backend Target UP, 31.3 MiB Node.js heap, 0 HTTP 5xx errors, and IoT pipeline health panels." aria-label="Zoom Grafana 13-panel observability dashboard">
+                <img src="assets/sipota-grafana-up.png" alt="Grafana dashboard showing Backend Target UP, 31.3 MiB RAM heap used, 0 HTTP 5xx errors, HTTP latency p95, and IoT Data Pipeline Health panels" loading="eager" decoding="sync" width="1024" height="637">
+                <span class="zoom-hint">Inspect dashboard</span>
+              </button>
+              <figcaption>
+                <h3>13-Panel Grafana Observability Dashboard</h3>
+                <p>Tracks Node.js memory/event-loop lag, HTTP p95 latency, Redis Stream backlog, duplicate LoRa packet filtering, and TimescaleDB batch write latency without duplicating operator UI.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="evidence-card avoid-break">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-postman-tanks.jpg" data-caption="SI-POTA: Live Postman GET /api/tanks response (200 OK, 79 ms) confirming DTEDI tank telemetry and Watchdog-updated STM32-ATA offline status." aria-label="Zoom live Postman API response">
+                <img src="assets/sipota-postman-tanks.jpg" alt="Postman response for GET /api/tanks returning 200 OK in 79ms showing DTEDI tank telemetry and STM32-ATA sensor node marked offline by the watchdog" loading="eager" decoding="sync" width="1024" height="867">
+                <span class="zoom-hint">Inspect API response</span>
+              </button>
+              <figcaption>
+                <h3>Live API Contract &amp; Watchdog Proof (Postman)</h3>
+                <p><code>GET /api/tanks</code> returned <code>200 OK</code> (79 ms) on live campus data, confirming <code>DTEDI</code> telemetry alongside <code>STM32-ATA</code> flagged <code>"status": "offline"</code> by the Watchdog.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="evidence-card evidence-card-wide avoid-break">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-prometheus-firing.png" data-caption="SI-POTA: Prometheus Alerting Verification confirming BackendServiceDown FIRING after 30s simulated target outage (internal service identifiers redacted)." aria-label="Zoom Prometheus FIRING alert verification">
+                <img src="assets/sipota-prometheus-firing.png" alt="Prometheus alert rule BackendServiceDown in red FIRING state after 30 seconds downtime with internal service labels redacted" loading="eager" decoding="sync" width="1024" height="147">
+                <span class="zoom-hint">Inspect alert rule</span>
+              </button>
+              <figcaption>
+                <h3>Prometheus Alert Rule Verification (<code>FIRING</code>)</h3>
+                <p>Empirical outage validation confirming the <code>BackendServiceDown</code> critical rule transitions to <code>FIRING</code> after 30 seconds of unresponsiveness (internal service slugs redacted).</p>
+              </figcaption>
+            </figure>
+
+            <figure class="evidence-card evidence-card-wide avoid-break">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-db-verification.png" data-caption="SI-POTA: Read-only TimescaleDB production audit confirming Watchdog node states (STM32-DLIKES active; STM32-ATA &amp; STM32-GED offline), telemetry schema indexes/FKs, and RBAC roles." aria-label="Zoom TimescaleDB production verification queries">
+                <img src="assets/sipota-db-verification.png" alt="PostgreSQL and TimescaleDB read-only verification output showing sensor_nodes status active and offline, water_level_readings schema with indexes and foreign keys, and users RBAC table" loading="eager" decoding="sync" width="1064" height="631">
+                <span class="zoom-hint">Inspect database audit</span>
+              </button>
+              <figcaption>
+                <h3>Read-Only TimescaleDB Production Audit</h3>
+                <p>Non-destructive <code>psql</code> verification confirming live Watchdog states (<code>STM32-DLIKES</code> active; <code>STM32-ATA</code> &amp; <code>STM32-GED</code> offline), indexed time-series schema constraints on <code>water_level_readings</code>, and three-tier RBAC (<code>admin</code>, <code>operator</code>, <code>viewer</code>).</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Bottom Case Study Navigation -->
+    <nav class="case-pager-section" aria-label="Case study pagination">
+      <div class="container case-pager">
+        <a class="pager-card" href="delova.html">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 10H4M9 5l-5 5 5 5"/>
+          </svg>
+          <div>
+            <span class="pager-label">Previous Case Study</span>
+            <span class="pager-title">Delova Wardrobe: Textile Raw-Material Warehouse &amp; Production Stock WMS</span>
+          </div>
+        </a>
+        <a class="pager-overview" href="index.html">
+          <span>Back to Overview</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-lead">
+        <h2>Ready to Contribute to Structured End-to-End Delivery</h2>
+        <p>
+          Available for Project Management Officer (PMO) and System Analyst internships, open to WFA and on-site engineering teams.
+        </p>
+      </div>
+      <dl class="footer-contacts" aria-label="Direct contact channels">
+        <div class="footer-contact-item">
+          <dt>Email</dt>
+          <dd><a href="mailto:aurellachmadmadina@gmail.com">aurellachmadmadina@gmail.com</a></dd>
+        </div>
+        <div class="footer-contact-item">
+          <dt>Phone</dt>
+          <dd><a class="nowrap" href="tel:+6282322166402">+62 823-2216-6402</a></dd>
+        </div>
+        <div class="footer-contact-item">
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/aurell-amh/" target="_blank" rel="noopener noreferrer">linkedin.com/in/aurell-amh</a></dd>
+        </div>
+        <div class="footer-contact-item">
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/Ariazz9" target="_blank" rel="noopener noreferrer">github.com/Ariazz9</a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="container footer-bottom">
+      <span>Aurell Achmad Madina Hartama · Yogyakarta, Indonesia</span>
+      <a class="text-action" href="assets/Aurell-Hartama-PMO-SA-Portfolio.pdf" download>Download Full 9-Page PDF</a>
+    </div>
+  </footer>
+
+  <!-- Accessible Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxZoomBtn" aria-pressed="false">100% Inspect</button>
+          <button type="button" class="lightbox-btn" id="lightboxPrevBtn" aria-label="Previous artifact">Prev</button>
+          <button type="button" class="lightbox-btn" id="lightboxNextBtn" aria-label="Next artifact">Next</button>
+          <button type="button" class="lightbox-btn lightbox-close" id="lightboxCloseBtn" aria-label="Close viewer">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
