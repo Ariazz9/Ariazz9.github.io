@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Delova Wardrobe WMS Case Study | Aurell Achmad Madina Hartama</title>
-  <meta name="description" content="Full PMO &amp; System Analyst case study for Delova Wardrobe Textile Raw-Material Warehouse &amp; Production Stock WMS: 16-sprint S-Curve recovery, 112-page SRS v2.0, and 71/71 UAT turnaround.">
+  <meta name="description" content="PMO &amp; System Analyst case study for Delova Wardrobe Textile Raw-Material Warehouse &amp; Production Stock WMS: 16-sprint S-Curve recovery, 112-page SRS v2.0, and 71/71 UAT sign-off.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -51,13 +51,13 @@
           <div class="case-title-block">
             <h1>Delova Wardrobe: Textile Raw-Material Warehouse &amp; Production Stock WMS</h1>
             <p class="case-subtitle">
-              End-to-end scoping, technical specification, schedule recovery, and formal UAT governance for a real fashion retail MSME in Yogyakarta.
+              Requirements gathering, SRS documentation, sprint schedule recovery, and UAT sign-off for a local fashion MSME in Yogyakarta.
             </p>
           </div>
           <dl class="meta-bar" aria-label="Delova Wardrobe project metadata">
             <div class="meta-cell">
               <dt>Role</dt>
-              <dd>Project Manager &amp; Lead System Analyst</dd>
+              <dd>Project Manager &amp; System Analyst</dd>
             </div>
             <div class="meta-cell">
               <dt>Timeline</dt>
@@ -65,7 +65,7 @@
             </div>
             <div class="meta-cell">
               <dt>Team</dt>
-              <dd>Led 3-member cross-functional team (FE, BE, UI/UX)</dd>
+              <dd>Coordinated 3-member student team (FE, BE, UI/UX)</dd>
             </div>
             <div class="meta-cell">
               <dt>Architecture</dt>
@@ -75,46 +75,46 @@
         </header>
 
         <div class="context-block">
-          <h2>Operational Context &amp; Problem Statement</h2>
+          <h2>Project Background &amp; Problem</h2>
           <p>
-            Delova Wardrobe operates a dedicated textile raw-material warehouse supplying internal garment production. Prior to this engagement, incoming fabric rolls, material categories, supplier batches, stock deductions for production, and damaged-item reports were tracked manually without role boundaries or an auditable transaction history. This caused recurring inventory discrepancies, unverified stock-outs, and no traceability for faulty materials.
+            Delova Wardrobe runs an internal warehouse storing fabric rolls and textile materials for garment production. Before this app, staff recorded incoming stock, supplier batches, production stock deductions, and damaged items by hand, with no user roles or change history. As a result, physical stock often mismatched written records, stock-outs went unnoticed, and damaged rolls had no clear paper trail.
           </p>
         </div>
 
-        <!-- Dual 50-50 PMO + SA Lens -->
+        <!-- Dual PMO + SA Role -->
         <div class="dual-lens">
           <section class="lens-column">
-            <h3>PMO Governance Lens</h3>
+            <h3>Project Delivery &amp; PMO Role</h3>
             <ul class="structured-points">
               <li>
-                <strong>Weighted 16-Sprint S-Curve Governance:</strong> Decomposed Phase 2 delivery into a weighted WBS across four phases: Initiation (1%), Requirement &amp; Design (37%), Development (47%), and Production/UAT (15%). Each sprint closed with an objective plan-vs-actual variance check.
+                <strong>16-Sprint S-Curve Tracking:</strong> Broke Phase 2 work into four weighted stages: Initiation (1%), Requirement &amp; Design (37%), Development (47%), and Production/UAT (15%). Checked planned vs. actual progress at the end of every sprint.
               </li>
               <li>
-                <strong>Dependency Recovery under Bottleneck:</strong> Managed an upstream UI/UX design bottleneck at Sprint 4 that pushed progress to 18.4% against 26.0% planned (-7.6%), recovering to +1.2% ahead of plan within two sprints.
+                <strong>Handling a Sprint 4 Delay:</strong> Managed a UI/UX handoff delay at Sprint 4 that dropped progress to 18.4% vs. 26.0% planned (-7.6%), then brought the team back to +1.2% ahead of plan two sprints later.
               </li>
               <li>
-                <strong>Scope &amp; Deadline Negotiation:</strong> Ran weekly client reviews during elicitation and delivery, renegotiating intermediate deliverable dates to absorb execution overhead while holding the 12 core functional modules and final launch deadline.
+                <strong>Client Updates &amp; Deadline Adjustments:</strong> Held weekly reviews with the client to confirm scope and adjust interim due dates during design delays, keeping all 12 core modules on track for final delivery.
               </li>
               <li>
-                <strong>Quality Gate Discipline:</strong> Intentionally held back release after Phase 1 UAT surfaced 17 defects and 5 PO rejections, then executed a dedicated Fixing Sprint before advancing to barcode and faulty-item modules.
+                <strong>Holding Release Until Bugs Closed:</strong> Paused release after Phase 1 UAT found 17 failed checks and 5 PO rejections, then scheduled a dedicated Fixing Sprint before starting the barcode and faulty-item modules.
               </li>
             </ul>
           </section>
 
           <section class="lens-column">
-            <h3>System Analysis Lens</h3>
+            <h3>System Analysis Role</h3>
             <ul class="structured-points">
               <li>
-                <strong>Verified 112-Page SRS (v1.0 → v2.0):</strong> Authored and version-controlled full specifications translating warehouse workflows into <strong>12 functional modules</strong>, 6 non-functional requirement categories, and a complete handover User Manual.
+                <strong>112-Page SRS (v1.0 → v2.0):</strong> Wrote and updated the project specification covering <strong>12 functional modules</strong>, 6 non-functional requirement groups, and a handover User Manual based on daily warehouse workflows.
               </li>
               <li>
-                <strong>Role-Based Access Control (RBAC):</strong> Defined strict privilege boundaries between <code>Admin</code> (daily stock check-in/out, barcode scan stock deduction, faulty reporting) and <code>Super Admin</code> (account governance, master data deletion, full system &amp; transaction audit PDFs).
+                <strong>User Role Permissions (RBAC):</strong> Split access rules between <code>Admin</code> (daily stock check-in/out, barcode scan stock deduction, faulty reports) and <code>Super Admin</code> (user management, master data deletion, and full system and transaction PDF logs).
               </li>
               <li>
-                <strong>Complete Process &amp; Data Modeling:</strong> Produced Business Requirements Diagrams, Use Case Diagrams, <strong>20 Swimlane Activity Diagrams</strong> (3 Universal, 6 Admin, 11 Super Admin), DFD Level 0 &amp; Level 1, and an <strong>11-table normalized ERD</strong> with Data Dictionary.
+                <strong>Process Diagrams &amp; Schema Review:</strong> Created Business Requirements, Use Case, <strong>20 Swimlane Activity Diagrams</strong> (3 Universal, 6 Admin, 11 Super Admin), and DFD L0-L1; reviewed the BE-authored <strong>11-table schema</strong> with our academic advisor as the SRS data reference.
               </li>
               <li>
-                <strong>Edge-Case &amp; Negative Test Specification:</strong> Authored positive and negative acceptance criteria covering pending SMTP email verification, duplicate credential guards, cancel-delete confirmations, and scan-to-report faulty evidence uploads.
+                <strong>Edge-Case &amp; Negative Test Cases:</strong> Wrote pass/fail test steps covering pending SMTP email verification, duplicate login checks, cancel-delete confirmations, and photo uploads for damaged items.
               </li>
             </ul>
           </section>
@@ -124,14 +124,14 @@
         <section class="chart-panel avoid-break" aria-labelledby="scurve-heading">
           <div class="panel-header">
             <div>
-              <h3 id="scurve-heading">Phase 2 Delivery Realization: Plan vs. Actual S-Curve (S1-S16)</h3>
+              <h3 id="scurve-heading">Phase 2 Progress: Plan vs. Actual S-Curve (S1-S16)</h3>
               <p class="panel-caption">
-                Cumulative weighted completion across 16 execution sprints (S1-S16) from the project realization ledger, marking the S4 bottleneck (-7.6%), S6 recovery (+1.2%), and 100.0% on-schedule close.
+                Cumulative weighted progress across 16 sprints (S1-S16) from our project tracker, showing the S4 delay (-7.6%), S6 recovery (+1.2%), and 100.0% on-time finish.
               </p>
             </div>
             <div class="legend-inline" aria-label="Chart legend">
               <span class="legend-chip"><span class="swatch swatch-plan"></span>Planned (%)</span>
-              <span class="legend-chip"><span class="swatch swatch-actual"></span>Actual Realization (%)</span>
+              <span class="legend-chip"><span class="swatch swatch-actual"></span>Actual Progress (%)</span>
             </div>
           </div>
 
@@ -160,60 +160,60 @@
 
           <div class="callout-box">
             <div class="callout-head">
-              <span class="status-pill status-risk">S4 Variance: −7.6%</span>
+              <span class="status-pill status-risk">S4 Delay: −7.6%</span>
               <span class="status-arrow" aria-hidden="true">→</span>
               <span class="status-pill status-ok">S6 Recovery: +1.2%</span>
               <span class="status-arrow" aria-hidden="true">→</span>
-              <span class="status-pill status-neutral">S16 Close: 100.0%</span>
+              <span class="status-pill status-neutral">S16 Finish: 100.0%</span>
             </div>
             <p>
-              <strong>Delivery Risk &amp; Schedule Recovery Narrative:</strong> At Sprint 4, an upstream UI/UX design bottleneck created handoff delays and added implementation overhead on the Frontend track, dipping overall realization to <strong class="tabular">18.4%</strong> against <strong class="tabular">26.0%</strong> planned. To prevent schedule cascade, I re-sequenced critical-path priorities so Frontend could progress on core API consumption and master-data summaries while design handoffs stabilized, and proactively negotiated intermediate deliverable dates with the client without compromising final scope. The team eliminated the deficit by Sprint 6 (<strong class="tabular">40.2%</strong> actual vs. <strong class="tabular">39.0%</strong> planned), stayed ahead through Sprint 9, and closed at <strong class="tabular">100.0%</strong> on time.
+              <strong>How We Recovered From the Sprint 4 Delay:</strong> At Sprint 4, late UI/UX mockups slowed down Frontend work and dropped overall progress to <strong class="tabular">18.4%</strong> vs. <strong class="tabular">26.0%</strong> planned. To keep the project moving, I re-ordered tasks so Frontend could build core API screens and master-data summaries while UI designs caught up, and I talked with the client early to shift interim due dates without cutting final features. The team closed the gap by Sprint 6 (<strong class="tabular">40.2%</strong> actual vs. <strong class="tabular">39.0%</strong> planned), stayed ahead through Sprint 9, and finished at <strong class="tabular">100.0%</strong> on time.
             </p>
           </div>
         </section>
 
         <!-- Two-Phase UAT Turnaround & 5-Cycle Verification -->
         <section class="turnaround-section avoid-break">
-          <h3>Two-Phase Project Turnaround &amp; Formal UAT Governance</h3>
+          <h3>Two-Phase UAT Results &amp; Sign-Off</h3>
           <p class="section-body">
-            We held release after an initial bottleneck-compressed build failed 17 of 50 checks. Across two semesters of structured UAT governance, the suite moved from a 66.0% Phase 1 baseline to 71/71 (100.0%) PO-verified production sign-off.
+            We paused release after our first rushed build failed 17 of 50 checks. Across two semesters of sprint UAT reviews, pass rates improved from 66.0% in Phase 1 to 71/71 (100.0%) approved by the Product Owner.
           </p>
 
           <div class="table-scroll">
             <table class="data-table">
-              <caption>Phase 1 Baseline vs. Phase 2 Recovery Summary</caption>
+              <caption>Phase 1 vs. Phase 2 UAT Summary</caption>
               <thead>
                 <tr>
-                  <th scope="col">Governance Dimension</th>
+                  <th scope="col">Area</th>
                   <th scope="col">Phase 1: Semester 3 Baseline</th>
                   <th scope="col">Phase 2: Semester 4 Recovery &amp; Delivery</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Execution Context</strong></td>
-                  <td>Upstream UI/UX handoff delay compressed Frontend build to ~2 months before target review.</td>
-                  <td>Restructured via 16-sprint weighted S-Curve; prioritized dedicated Fixing Sprint (<code>Module C.1</code>) before feature expansion.</td>
+                  <td><strong>Schedule Context</strong></td>
+                  <td>Late UI/UX handoffs left Frontend only ~2 months before the Phase 1 review.</td>
+                  <td>Re-planned with a 16-sprint S-Curve and ran a dedicated Fixing Sprint (<code>Module C.1</code>) before adding new modules.</td>
                 </tr>
                 <tr>
                   <td><strong>API Integration UAT (Modules A–I)</strong></td>
                   <td><span class="badge-risk tabular">33 / 50 Ok (66.0%)</span> · <span class="tabular">17 Fail (34.0%)</span></td>
-                  <td><span class="badge-ok tabular">50 / 50 Ok (100.0%)</span> · Zero open defects</td>
+                  <td><span class="badge-ok tabular">50 / 50 Ok (100.0%)</span> · Zero open bugs</td>
                 </tr>
                 <tr>
-                  <td><strong>PO Approval Gate</strong></td>
+                  <td><strong>PO Approval</strong></td>
                   <td><span class="badge-risk">5 PO Rejections</span> (<code>Not Approve</code> in Module A: Admin/Super Admin Login &amp; Logout)</td>
-                  <td><span class="badge-ok">100% PO &amp; Supervisor Approved</span> across all 5 sprint UAT cycles</td>
+                  <td><span class="badge-ok">100% PO &amp; Supervisor Approved</span> across all 5 UAT cycles</td>
                 </tr>
                 <tr>
-                  <td><strong>Primary Failure Patterns Addressed</strong></td>
-                  <td>Negative input validation gaps, cancel-delete edge cases, admin log PDF visibility, and email verification state handling.</td>
-                  <td>Closed all 17 baseline defects in <code>C.1</code>, then delivered Barcode Labelling, Camera Scan RUD, Master Summary, and Item Faulty modules.</td>
+                  <td><strong>Main Bugs Fixed</strong></td>
+                  <td>Missing negative input checks, cancel-delete bugs, admin log PDF visibility, and email verification states.</td>
+                  <td>Fixed all 17 Phase 1 bugs in <code>C.1</code>, then added Barcode Labelling, Camera Scan RUD, Master Summary, and Item Faulty.</td>
                 </tr>
                 <tr>
                   <td><strong>Release Decision</strong></td>
-                  <td><strong>Hold Release:</strong> Delivery intentionally paused to protect operational reliability.</td>
-                  <td><strong>Deployed to Production:</strong> Full <strong>71 / 71</strong> test cases verified with User Manual handover.</td>
+                  <td><strong>Held Release:</strong> Paused launch so unfinished features would not disrupt warehouse work.</td>
+                  <td><strong>Handed Over &amp; Deployed:</strong> All <strong>71 / 71</strong> test cases passed and handed over with a User Manual.</td>
                 </tr>
               </tbody>
             </table>
@@ -221,11 +221,11 @@
 
           <div class="table-scroll mt-md">
             <table class="data-table compact-table">
-              <caption>Phase 2 Sprint-Based UAT Sign-Off Ledger (5 Cycles · 71 Verified Test Cases)</caption>
+              <caption>Phase 2 Sprint UAT Ledger (5 Cycles · 71 Verified Test Cases)</caption>
               <thead>
                 <tr>
                   <th scope="col">Cycle</th>
-                  <th scope="col">Scope &amp; Verified Modules</th>
+                  <th scope="col">Scope &amp; Tested Modules</th>
                   <th scope="col" class="num">Test Cases</th>
                   <th scope="col">Outcome</th>
                 </tr>
@@ -264,7 +264,7 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row" colspan="2">Total Phase 2 Verified Acceptance Suite</th>
+                  <th scope="row" colspan="2">Total Phase 2 UAT Test Cases</th>
                   <td class="num tabular"><strong>71</strong></td>
                   <td><span class="badge-ok"><strong>100% Signed-Off</strong></span></td>
                 </tr>
@@ -273,33 +273,33 @@
           </div>
         </section>
 
-        <!-- Before vs After Operational Transformation -->
+        <!-- Before vs After Workflow -->
         <section class="avoid-break mt-lg">
-          <h3>Operational Transformation (Before vs. After)</h3>
+          <h3>Warehouse Workflow: Before vs. After</h3>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Warehouse Dimension</th>
+                  <th scope="col">Workflow Area</th>
                   <th scope="col">Before (Manual Recording)</th>
                   <th scope="col">After (Delova WMS, Deployed)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Stock Visibility &amp; Categorization</strong></td>
-                  <td>Unstandardized manual logs; frequent mismatch between physical fabric rolls and recorded stock.</td>
-                  <td>Centralized 11-table MySQL catalog linking <code>items</code>, <code>materials</code>, <code>categories</code>, and <code>item_supplier</code> batches.</td>
+                  <td><strong>Stock Tracking &amp; Categories</strong></td>
+                  <td>Manual notes with no standard format; physical fabric rolls often did not match written stock.</td>
+                  <td>Central 11-table MySQL database linking <code>items</code>, <code>materials</code>, <code>categories</code>, and <code>item_supplier</code> batches.</td>
                 </tr>
                 <tr>
-                  <td><strong>Access Control &amp; Accountability</strong></td>
-                  <td>Shared operational records with no role separation or change history.</td>
-                  <td>Enforced <code>Admin</code> vs. <code>Super Admin</code> RBAC with SMTP email verification and exportable PDF audit logs.</td>
+                  <td><strong>User Roles &amp; Activity History</strong></td>
+                  <td>Shared records with no role separation or edit history.</td>
+                  <td>Separate <code>Admin</code> and <code>Super Admin</code> roles with SMTP email verification and exportable PDF audit logs.</td>
                 </tr>
                 <tr>
-                  <td><strong>Warehouse Floor Operations</strong></td>
-                  <td>Manual item lookup when deducting stock for garment production or noting damaged rolls.</td>
-                  <td>Auto-generated printable barcode labels with camera scan deep-links for stock updates and photo-backed faulty reporting.</td>
+                  <td><strong>Daily Stock &amp; Damage Checks</strong></td>
+                  <td>Manual item lookup when deducting stock for garment production or recording damaged rolls.</td>
+                  <td>Printable barcode labels with phone camera scan links for stock updates and photo-backed damage reports.</td>
                 </tr>
               </tbody>
             </table>
@@ -308,29 +308,29 @@
 
         <!-- Curated System Analysis Artifacts (Delova) -->
         <section class="artifacts-block mt-lg">
-          <h3>Selected System Analysis Artifacts (SRS v2.0)</h3>
+          <h3>Selected Diagrams &amp; Schema (SRS v2.0)</h3>
           <p class="section-body">
-            Authentic client deliverables authored in Indonesian for stakeholder alignment, paired with English architectural annotations. <span class="no-print">Select any diagram to inspect at full resolution.</span>
+            Original SRS v2.0 diagrams written in Indonesian for the client, paired with short English notes below. <span class="no-print">Click any diagram to view full size.</span>
           </p>
 
           <div class="artifact-stack">
-            <!-- Artifact 1: ERD -->
+            <!-- Artifact 1: Relational Schema -->
             <figure class="artifact-feature avoid-break">
               <div class="artifact-media">
-                <button type="button" class="zoom-trigger" data-lightbox="assets/delova-erd.png" data-caption="Delova WMS: 11-Table Normalized Entity-Relationship Diagram (DrawSQL, SRS v2.0)" aria-label="Zoom 11-table Entity-Relationship Diagram">
-                  <img src="assets/delova-erd.png" alt="DrawSQL Entity-Relationship Diagram showing 11 normalized tables: users, roles, permissions, logs, supplier, item_supplier, categories, items, materials, images, and transactions" loading="eager" decoding="sync" width="2048" height="1147">
+                <button type="button" class="zoom-trigger" data-lightbox="assets/delova-erd.png" data-caption="Delova WMS: 11-Table Relational Schema (BE-authored; reviewed with our academic advisor and used as the data reference for DFD Level 1 and 20 Activity Diagrams)." aria-label="Zoom 11-table relational schema">
+                  <img src="assets/delova-erd.png" alt="DrawSQL relational schema showing 11 normalized tables: users, roles, permissions, logs, supplier, item_supplier, categories, items, materials, images, and transactions" loading="eager" decoding="sync" width="2048" height="1147">
                   <span class="zoom-hint">Click to inspect full diagram</span>
                 </button>
               </div>
               <figcaption class="artifact-annotation">
-                <h4>11-Table Normalized Data Model (ERD)</h4>
+                <h4>11-Table Relational Schema (Reference)</h4>
                 <p>
-                  Designed in DrawSQL to support textile warehouse traceability and non-destructive auditing:
+                  Designed by the Backend Engineer in DrawSQL, reviewed with our academic advisor, and used as the data reference for DFD Level 1 and all 20 Activity Diagrams:
                 </p>
                 <ul class="annotation-list">
-                  <li><strong>RBAC &amp; Account Verification:</strong> Decoupled <code>roles</code> and <code>permissions</code> tables paired with <code>email_pending</code> and <code>email_verified</code> fields on <code>users</code>.</li>
-                  <li><strong>Multi-Supplier Textile Sourcing:</strong> Normalized <code>item_supplier</code> junction table connecting raw materials across multiple vendors.</li>
-                  <li><strong>Audit-Safe Soft Deletes:</strong> Consistent <code>is_deleted</code> flags across master tables preserve historical links in <code>transactions</code> and <code>logs</code>.</li>
+                  <li><strong>Roles &amp; Email Verification:</strong> Separate <code>roles</code> and <code>permissions</code> tables paired with <code>email_pending</code> and <code>email_verified</code> fields on <code>users</code>.</li>
+                  <li><strong>Multiple Suppliers per Material:</strong> Uses an <code>item_supplier</code> junction table so one fabric item can link to multiple suppliers.</li>
+                  <li><strong>Soft Deletes for History:</strong> Uses <code>is_deleted</code> flags on master tables so deleted items do not break past records in <code>transactions</code> and <code>logs</code>.</li>
                 </ul>
               </figcaption>
             </figure>
@@ -346,11 +346,11 @@
               <figcaption class="artifact-annotation">
                 <h4>Data Flow Diagram: Level 1</h4>
                 <p>
-                  Original Indonesian specification mapping data boundaries across two actor classes (<code>Super Admin</code>, <code>Admin</code>) and five functional processes:
+                  Original Indonesian diagram mapping how <code>Super Admin</code> and <code>Admin</code> data moves across five main processes:
                 </p>
                 <ul class="annotation-list">
-                  <li><strong>Process Partitioning:</strong> Separates <code>1.0 Account &amp; Auth</code>, <code>2.0 Master Data</code>, <code>3.0 Barcode Scan Operations</code>, <code>4.0 Item Faulty</code>, and <code>5.0 Reporting &amp; Dashboard</code>.</li>
-                  <li><strong>Dual Audit Streams:</strong> Routes CRUD/login events to <code>D4: System Logs</code> while stock movements and faulty deductions persist to <code>D3: Transaction Logs</code> and <code>D5: Faulty Items</code>.</li>
+                  <li><strong>Five Core Processes:</strong> Splits flows into <code>1.0 Account &amp; Auth</code>, <code>2.0 Master Data</code>, <code>3.0 Barcode Scan Operations</code>, <code>4.0 Item Faulty</code>, and <code>5.0 Reporting &amp; Dashboard</code>.</li>
+                  <li><strong>Separate Log Stores:</strong> Sends login and CRUD events to <code>D4: System Logs</code>, while stock changes and damage reports go to <code>D3: Transaction Logs</code> and <code>D5: Faulty Items</code>.</li>
                 </ul>
               </figcaption>
             </figure>
@@ -366,11 +366,11 @@
               <figcaption class="artifact-annotation">
                 <h4>Swimlane Activity Diagram: Master Inventory Control (1 of 20)</h4>
                 <p>
-                  One of 20 role-partitioned UML Activity Diagrams (3 Universal, 6 Admin, 11 Super Admin) authored to eliminate developer ambiguity:
+                  One of 20 role-based UML Activity Diagrams (3 Universal, 6 Admin, 11 Super Admin) written to give developers clear step-by-step logic:
                 </p>
                 <ul class="annotation-list">
-                  <li><strong>Cancel-Delete Guard:</strong> Models the confirmation decision gate (<em>Yes/No</em>) to prevent accidental catalog deletion, closing the cancel-delete edge cases flagged in Phase 1 UAT.</li>
-                  <li><strong>Validation Loops &amp; Auto-Barcode:</strong> Defines server-side validation retries and triggers automated barcode generation immediately upon valid item creation.</li>
+                  <li><strong>Cancel-Delete Check:</strong> Adds a clear confirmation step (<em>Yes/No</em>) to stop accidental deletion, fixing the cancel-delete bugs found in Phase 1 UAT.</li>
+                  <li><strong>Validation &amp; Auto-Barcode:</strong> Shows server-side validation retries and triggers automatic barcode generation right after an item is saved.</li>
                 </ul>
               </figcaption>
             </figure>
@@ -404,9 +404,9 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-lead">
-        <h2>Ready to Contribute to Structured End-to-End Delivery</h2>
+        <h2>Open for PMO &amp; System Analyst Internships</h2>
         <p>
-          Available for Project Management Officer (PMO) and System Analyst internships, open to WFA and on-site engineering teams.
+          Available for PMO and System Analyst internship roles, open to remote (WFA) or on-site product and engineering teams.
         </p>
       </div>
       <dl class="footer-contacts" aria-label="Direct contact channels">

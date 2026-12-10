@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SI-POTA Vokasi UGM Case Study | Aurell Achmad Madina Hartama</title>
-  <meta name="description" content="Full QA, System Gap Analysis &amp; Observability case study for SI-POTA Vokasi UGM Automated IoT Water Tank Monitoring System across DTEDI, DTK, and DLIKES.">
+  <meta name="description" content="QA, SRS gap review &amp; monitoring case study for SI-POTA Vokasi UGM Automated IoT Water Tank Monitoring System across DTEDI, DTK, and DLIKES.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
           <div class="case-title-block">
             <h1>SI-POTA Vokasi UGM: Automated IoT Water Tank Monitoring System</h1>
             <p class="case-subtitle">
-              System reliability gap auditing, automated hardware failure detection, resource-constrained observability architecture, and live production verification across three campus departments.
+              Requirement gap review, offline sensor detection, lightweight server monitoring, and live API/database checks across three campus departments.
             </p>
           </div>
           <dl class="meta-bar" aria-label="SI-POTA project metadata">
@@ -77,47 +77,47 @@
         <!-- Explicit Scope of Ownership Callout -->
         <div class="callout-box avoid-break">
           <div class="callout-head">
-            <span class="status-pill status-neutral">Explicit Scope of Ownership</span>
+            <span class="status-pill status-neutral">My Scope in the Team</span>
           </div>
           <p>
-            Within a 16-member multidisciplinary capstone team monitoring campus water tanks across DTEDI, DTK, and DLIKES, backend teammates completed the core telemetry happy-path pipeline (MQTT ingestion, Redis Stream buffering, TimescaleDB batch writes, and REST/WebSocket APIs) early in the cycle. To avoid duplicating core CRUD work, I owned <strong>System Gap &amp; Reliability Analysis</strong>, <strong>Non-Functional Requirements (Failure Detection &amp; Observability)</strong>, <strong>Automated Verification</strong>, and <strong>Live Production API/Database Auditing</strong> before final deployment.
+            In a 16-member campus capstone team monitoring water tanks across DTEDI, DTK, and DLIKES, backend teammates finished the main data pipeline (MQTT ingestion, Redis Stream queue, TimescaleDB batch writes, and REST/WebSocket APIs) early. To avoid duplicating core CRUD work, I handled <strong>SRS Gap Checks</strong>, <strong>Offline Sensor Detection &amp; Monitoring Setup</strong>, <strong>Automated Tests</strong>, and <strong>Live API/Database Checks</strong> before handover.
           </p>
         </div>
 
-        <!-- Dual 50-50 SA + PMO Lens -->
+        <!-- Dual SA + QA Role -->
         <div class="dual-lens mt-md">
           <section class="lens-column">
-            <h2>System Analysis Lens</h2>
+            <h2>System Analysis &amp; QA Role</h2>
             <ul class="structured-points">
               <li>
-                <strong>SRS #46 Silent-Failure Gap Audit:</strong> Audited the existing backend architecture against the SRS and uncovered a critical edge case: when an STM32 ultrasonic node lost power or LoRa connectivity, telemetry stopped updating while device status remained stale, leaving campus facility operators unaware of hardware outages.
+                <strong>SRS #46 Offline-Sensor Gap Check:</strong> Compared the backend code against the SRS and spotted a missing edge case: when an STM32 ultrasonic node lost power or LoRa signal, readings stopped arriving while its status stayed active, so campus operators could not tell a sensor was down.
               </li>
               <li>
-                <strong>Device Watchdog Specification &amp; Delivery:</strong> Specified and implemented a periodic heartbeat-timeout watchdog service (<code>device-watchdog.ts</code>) that updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.
+                <strong>Device Watchdog Service:</strong> Designed and built a periodic heartbeat-timeout watchdog (<code>device-watchdog.ts</code>) in TypeScript that updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.
               </li>
               <li>
-                <strong>Telemetry &amp; Pipeline Instrumentation:</strong> Mapped failure modes across HTTP routes, WebSocket sessions, MQTT ingestion, Redis Stream backlog, duplicate LoRa packet filtering, and TimescaleDB batch write latency into Prometheus metrics (<code>metrics.ts</code>).
+                <strong>Backend &amp; Pipeline Metrics:</strong> Added Prometheus metrics (<code>metrics.ts</code>) to track HTTP routes, WebSocket connections, MQTT ingestion, Redis Stream backlog, duplicate LoRa packets, and TimescaleDB batch write latency.
               </li>
               <li>
-                <strong>Live API &amp; TimescaleDB Verification:</strong> Executed read-only production audits via Postman and <code>psql</code> across <code>water_level_readings</code>, <code>sensor_nodes</code>, <code>users</code> (RBAC), and <code>audit_logs</code> to validate schema integrity and contract compliance.
+                <strong>Live API &amp; Database Checks:</strong> Ran read-only checks with Postman and <code>psql</code> on <code>water_level_readings</code>, <code>sensor_nodes</code>, <code>users</code> (RBAC), and <code>audit_logs</code> to verify API responses and table structures on the campus VPS.
               </li>
             </ul>
           </section>
 
           <section class="lens-column">
-            <h2>PMO / Risk &amp; Quality Governance Lens</h2>
+            <h2>Scope Control &amp; QA Checks</h2>
             <ul class="structured-points">
               <li>
-                <strong>Preventing Product &amp; UI Redundancy:</strong> When asked to introduce Grafana, evaluated overlap with the existing Frontend operator dashboard and established a clear boundary: Frontend serves campus facility operators (tank levels &amp; device status), while Grafana/Prometheus serves technical infrastructure &amp; pipeline health.
+                <strong>Avoiding Duplicate Dashboards:</strong> When teammates asked to add Grafana, I checked for overlap with the Frontend web app and set a clear split: Frontend shows tank levels and device status for campus staff, while Grafana/Prometheus tracks server and data-pipeline health for developers.
               </li>
               <li>
-                <strong>Constraint-Aware VPS Governance:</strong> Designed the monitoring stack for a shared campus VPS with no dedicated DevOps team and restricted VPN policies. Configured an isolated <code>docker-compose.monitoring.yml</code> overlay with a <strong>256 MB RAM/container cap</strong>, <strong>7-day / 512 MB retention limit</strong>, and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel for Grafana).
+                <strong>Fitting Shared Campus VPS Limits:</strong> Set up monitoring for a shared campus VPS with tight RAM and no external VPN tools. Created a separate <code>docker-compose.monitoring.yml</code> file with a <strong>256 MB RAM/container cap</strong>, <strong>7-day / 512 MB retention limit</strong>, and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel for Grafana).
               </li>
               <li>
-                <strong>Pre-Deployment Defect Catch &amp; Automated Gates:</strong> Caught and resolved a production <code>Dockerfile</code> crash-loop defect (missing <code>docs/openapi.yaml</code> copy) before handover, and gated both pull requests with <strong>33 automated verification tests</strong> (13 Watchdog + 20 Metrics, 100% passing).
+                <strong>Pre-Handover Bug Fix &amp; Automated Tests:</strong> Caught and fixed a <code>Dockerfile</code> startup bug (missing <code>docs/openapi.yaml</code> copy) before handover, and backed both pull requests with <strong>33 automated tests</strong> (13 Watchdog + 20 Metrics, 100% passing).
               </li>
               <li>
-                <strong>Active Alerting Verification:</strong> Defined 5 Prometheus alert rules and empirically verified <code>BackendServiceDown</code> transitioning to <code>FIRING</code> during controlled outage testing.
+                <strong>Alert Rule Testing:</strong> Configured 5 Prometheus alert rules and tested stopping the backend container to confirm <code>BackendServiceDown</code> switched to <code>FIRING</code> after 30 seconds.
               </li>
             </ul>
           </section>
@@ -125,36 +125,36 @@
 
         <!-- SRS & Architecture Gap Matrix -->
         <section class="avoid-break mt-lg">
-          <h2>SRS &amp; Architecture Gap Analysis Matrix</h2>
+          <h2>Identified Gaps &amp; Implemented Fixes</h2>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Gap / Operational Risk</th>
-                  <th scope="col">Analytical Trade-Off &amp; Decision</th>
-                  <th scope="col">Implemented Control &amp; Verified Proof</th>
+                  <th scope="col">Gap / Risk</th>
+                  <th scope="col">Trade-Off &amp; Decision</th>
+                  <th scope="col">Implemented Fix &amp; Proof</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Silent Hardware Disconnects</strong><br><span class="cell-sub">Gap against <code>SRS #46</code></span></td>
-                  <td>Passive ingestion cannot distinguish unchanged water levels from unplugged sensors. Added active server-side heartbeat expiry without altering STM32 firmware.</td>
+                  <td>Normal data ingestion cannot tell unchanged water levels from unplugged sensors. Added server-side heartbeat checks without changing STM32 firmware.</td>
                   <td><code>device-watchdog.ts</code> + <strong>13/13</strong> unit tests; verified live marking <code>STM32-ATA</code> &amp; <code>STM32-GED</code> as <code>offline</code> while <code>STM32-DLIKES</code> stayed <code>active</code>.</td>
                 </tr>
                 <tr>
-                  <td><strong>Dashboard Scope Redundancy</strong><br><span class="cell-sub">Grafana vs. Frontend Web UI</span></td>
-                  <td>Rejected duplicating tank-level charts in Grafana; scoped Grafana strictly to runtime, API p95 latency, MQTT ingestion, Redis backlog, and batch-writer health.</td>
-                  <td>Auto-provisioned <strong>13-panel Grafana dashboard</strong> separated cleanly from campus operator UI; zero feature overlap.</td>
+                  <td><strong>Dashboard Overlap</strong><br><span class="cell-sub">Grafana vs. Frontend Web UI</span></td>
+                  <td>Avoided repeating tank-level charts in Grafana; limited Grafana to Node.js memory, API p95 latency, MQTT rate, Redis backlog, and DB batch latency.</td>
+                  <td>Auto-provisioned <strong>13-panel Grafana dashboard</strong> kept separate from the campus operator UI, with no duplicate charts.</td>
                 </tr>
                 <tr>
-                  <td><strong>Shared Campus VPS Constraints</strong><br><span class="cell-sub">Limited RAM · No DevOps · No Tailscale</span></td>
-                  <td>Avoided heavy agents on the shared host; isolated observability as an optional compose overlay with hard resource ceilings and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel).</td>
-                  <td><code>docker-compose.monitoring.yml</code> capped at <strong>256 MB RAM/container</strong>, <strong>7d / 512 MB</strong> Prometheus retention, and <strong>5 alert rules</strong> (<code>FIRING</code> verified).</td>
+                  <td><strong>Shared Campus VPS Limits</strong><br><span class="cell-sub">Tight RAM · No DevOps · No Tailscale</span></td>
+                  <td>Kept monitoring in a separate optional Docker Compose file with hard RAM/disk limits and configurable localhost binding (Prometheus <code>127.0.0.1</code>, campus-private VPS / SSH tunnel).</td>
+                  <td><code>docker-compose.monitoring.yml</code> capped at <strong>256 MB RAM/container</strong>, <strong>7d / 512 MB</strong> Prometheus retention, and <strong>5 alert rules</strong> (<code>FIRING</code> tested).</td>
                 </tr>
                 <tr>
-                  <td><strong>Container &amp; Contract Reliability</strong><br><span class="cell-sub">Pre-deployment stability check</span></td>
-                  <td>Audited production Docker build and executed non-destructive API &amp; TimescaleDB read-only verification prior to milestone sign-off.</td>
-                  <td>Fixed missing <code>docs/openapi.yaml</code> in <code>Dockerfile</code>; <strong>20/20</strong> metrics tests pass; live Postman &amp; <code>psql</code> audit verified.</td>
+                  <td><strong>Build &amp; Data Verification</strong><br><span class="cell-sub">Pre-handover QA check</span></td>
+                  <td>Reviewed the production Docker build and ran read-only API and TimescaleDB checks before project handover.</td>
+                  <td>Fixed missing <code>docs/openapi.yaml</code> in <code>Dockerfile</code>; <strong>20/20</strong> metrics tests pass; live Postman &amp; <code>psql</code> checks completed.</td>
                 </tr>
               </tbody>
             </table>
@@ -165,14 +165,14 @@
         <section class="diagram-panel avoid-break mt-lg" aria-labelledby="arch-heading">
           <div class="panel-header">
             <div>
-              <h2 id="arch-heading">Reliability &amp; Observability Integration Architecture</h2>
+              <h2 id="arch-heading">How Watchdog &amp; Monitoring Fit Into the Pipeline</h2>
               <p class="panel-caption">
-                Non-invasive integration of the Device Watchdog and resource-capped Prometheus/Grafana stack onto the existing SI-POTA telemetry pipeline.
+                How the Device Watchdog and lightweight Prometheus/Grafana stack connect to the existing SI-POTA data pipeline without altering core ingestion.
               </p>
             </div>
             <div class="legend-inline">
               <span class="legend-chip"><span class="swatch swatch-base"></span>Core Team Pipeline</span>
-              <span class="legend-chip"><span class="swatch swatch-owned"></span>Owned Reliability &amp; Monitoring Layer</span>
+              <span class="legend-chip"><span class="swatch swatch-owned"></span>Added Watchdog &amp; Monitoring Layer</span>
             </div>
           </div>
 
@@ -235,7 +235,7 @@
 
               <!-- Owned Reliability & Observability Layer -->
               <rect x="16" y="168" width="928" height="146" rx="6" fill="#E8F3F4" stroke="#0F5C63" stroke-width="1.4"/>
-              <text x="32" y="191" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="#0F5C63">OWNED RELIABILITY, OBSERVABILITY &amp; VERIFICATION LAYER</text>
+              <text x="32" y="191" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="#0F5C63">ADDED WATCHDOG, MONITORING &amp; QA LAYER</text>
 
               <!-- Owned 1: Device Watchdog -->
               <rect x="32" y="206" width="280" height="90" rx="4" fill="#FFFFFF" stroke="#0F5C63" stroke-width="1.5"/>
@@ -266,88 +266,88 @@
           </div>
         </section>
 
-        <!-- Before vs After Reliability Transformation -->
+        <!-- Before vs After Reliability -->
         <section class="avoid-break mt-lg">
-          <h2>System Reliability Transformation (Before vs. After)</h2>
+          <h2>System Reliability: Before vs. After</h2>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Reliability Dimension</th>
-                  <th scope="col">Before Audit</th>
-                  <th scope="col">After Implementation (Merged &amp; Live on Campus VPS)</th>
+                  <th scope="col">Area</th>
+                  <th scope="col">Before Review</th>
+                  <th scope="col">After Changes (Merged &amp; Running on Campus VPS)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Disconnected IoT Sensor Detection</strong></td>
-                  <td>Silent failure: stale last reading remained visible; status never transitioned to <code>offline</code>.</td>
-                  <td>Automated Watchdog updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.</td>
+                  <td><strong>Offline IoT Sensor Detection</strong></td>
+                  <td>Silent failure: the last reading stayed on screen and status never changed to <code>offline</code>.</td>
+                  <td>Watchdog updates <code>gateways</code> and <code>sensor_nodes</code> to <code>offline</code> in TimescaleDB, logs warning events, and broadcasts <code>GATEWAY_STATUS</code> / <code>NODE_STATUS</code> over WebSocket.</td>
                 </tr>
                 <tr>
-                  <td><strong>Backend &amp; Pipeline Visibility</strong></td>
-                  <td>No runtime metrics, no Redis queue monitoring, no API p95 latency tracking, and no service-down alerts.</td>
-                  <td>13-panel auto-provisioned Grafana dashboard + 5 Prometheus alerting rules with a 256 MB RAM/container cap.</td>
+                  <td><strong>Backend &amp; Pipeline Monitoring</strong></td>
+                  <td>No runtime metrics, no Redis queue view, no API p95 latency tracking, and no service-down alerts.</td>
+                  <td>13-panel auto-provisioned Grafana dashboard + 5 Prometheus alert rules with a 256 MB RAM/container cap.</td>
                 </tr>
                 <tr>
-                  <td><strong>Deployment Readiness &amp; Evidence</strong></td>
-                  <td>Container crash-loop risk from missing OpenAPI spec file; no consolidated live DB/API verification record.</td>
-                  <td>Fixed <code>Dockerfile</code>, passed 33/33 automated tests, and completed sanitized live API &amp; TimescaleDB audit.</td>
+                  <td><strong>Build Stability &amp; QA Records</strong></td>
+                  <td>Container crash-loop risk from missing OpenAPI spec file; no saved live API/DB test evidence.</td>
+                  <td>Fixed <code>Dockerfile</code>, passed 33/33 automated tests, and saved sanitized live API &amp; TimescaleDB checks.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Sanitized Production Verification Artifacts (SI-POTA) -->
+        <!-- Sanitized Live Screenshots (SI-POTA) -->
         <section class="artifacts-block mt-lg">
-          <h2>Sanitized Live Production Verification Evidence</h2>
+          <h2>Live Testing &amp; Monitoring Screenshots</h2>
           <p class="section-body">
-            Captured during live testing and read-only campus VPS verification. All sensitive tokens, internal network IPs, SSH usernames, and legacy service identifiers have been excluded or redacted. <span class="no-print">Select any artifact to inspect at full resolution.</span>
+            Captured during live testing and read-only checks on the campus VPS. Sensitive tokens, internal IPs, SSH usernames, and old service names have been hidden. <span class="no-print">Click any screenshot to view full size.</span>
           </p>
 
           <div class="evidence-grid">
             <figure class="evidence-card avoid-break">
-              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-grafana-up.png" data-caption="SI-POTA: Auto-Provisioned 13-Panel Grafana Dashboard showing Backend Target UP, 31.3 MiB Node.js heap, 0 HTTP 5xx errors, and IoT pipeline health panels." aria-label="Zoom Grafana 13-panel observability dashboard">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-grafana-up.png" data-caption="SI-POTA: Auto-Provisioned 13-Panel Grafana Dashboard showing Backend Target UP, 31.3 MiB Node.js heap, 0 HTTP 5xx errors, and IoT pipeline health panels." aria-label="Zoom Grafana 13-panel monitoring dashboard">
                 <img src="assets/sipota-grafana-up.png" alt="Grafana dashboard showing Backend Target UP, 31.3 MiB RAM heap used, 0 HTTP 5xx errors, HTTP latency p95, and IoT Data Pipeline Health panels" loading="eager" decoding="sync" width="1024" height="637">
                 <span class="zoom-hint">Inspect dashboard</span>
               </button>
               <figcaption>
-                <h3>13-Panel Grafana Observability Dashboard</h3>
-                <p>Tracks Node.js memory/event-loop lag, HTTP p95 latency, Redis Stream backlog, duplicate LoRa packet filtering, and TimescaleDB batch write latency without duplicating operator UI.</p>
+                <h3>13-Panel Grafana Monitoring Dashboard</h3>
+                <p>Shows Node.js memory and event-loop lag, HTTP p95 latency, Redis Stream backlog, duplicate LoRa packet count, and TimescaleDB batch write latency without duplicating the operator UI.</p>
               </figcaption>
             </figure>
 
             <figure class="evidence-card avoid-break">
-              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-postman-tanks.jpg" data-caption="SI-POTA: Live Postman GET /api/tanks response (200 OK, 79 ms) confirming DTEDI tank telemetry and Watchdog-updated STM32-ATA offline status." aria-label="Zoom live Postman API response">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-postman-tanks.jpg" data-caption="SI-POTA: Live Postman GET /api/tanks response (200 OK, 79 ms) confirming DTEDI tank readings and Watchdog-updated STM32-ATA offline status." aria-label="Zoom live Postman API response">
                 <img src="assets/sipota-postman-tanks.jpg" alt="Postman response for GET /api/tanks returning 200 OK in 79ms showing DTEDI tank telemetry and STM32-ATA sensor node marked offline by the watchdog" loading="eager" decoding="sync" width="1024" height="867">
                 <span class="zoom-hint">Inspect API response</span>
               </button>
               <figcaption>
-                <h3>Live API Contract &amp; Watchdog Proof (Postman)</h3>
-                <p><code>GET /api/tanks</code> returned <code>200 OK</code> (79 ms) on live campus data, confirming <code>DTEDI</code> telemetry alongside <code>STM32-ATA</code> flagged <code>"status": "offline"</code> by the Watchdog.</p>
+                <h3>Live API &amp; Watchdog Check (Postman)</h3>
+                <p><code>GET /api/tanks</code> returned <code>200 OK</code> (79 ms) on live campus data, showing <code>DTEDI</code> tank readings and <code>STM32-ATA</code> marked <code>"status": "offline"</code> by the Watchdog.</p>
               </figcaption>
             </figure>
 
             <figure class="evidence-card evidence-card-wide avoid-break">
-              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-prometheus-firing.png" data-caption="SI-POTA: Prometheus Alerting Verification confirming BackendServiceDown FIRING after 30s simulated target outage (internal service identifiers redacted)." aria-label="Zoom Prometheus FIRING alert verification">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-prometheus-firing.png" data-caption="SI-POTA: Prometheus outage test confirming BackendServiceDown switches to FIRING after 30s (internal service names redacted)." aria-label="Zoom Prometheus FIRING alert test">
                 <img src="assets/sipota-prometheus-firing.png" alt="Prometheus alert rule BackendServiceDown in red FIRING state after 30 seconds downtime with internal service labels redacted" loading="eager" decoding="sync" width="1024" height="147">
                 <span class="zoom-hint">Inspect alert rule</span>
               </button>
               <figcaption>
-                <h3>Prometheus Alert Rule Verification (<code>FIRING</code>)</h3>
-                <p>Empirical outage validation confirming the <code>BackendServiceDown</code> critical rule transitions to <code>FIRING</code> after 30 seconds of unresponsiveness (internal service slugs redacted).</p>
+                <h3>Prometheus Alert Test (<code>FIRING</code>)</h3>
+                <p>Outage test confirming the <code>BackendServiceDown</code> alert switches to <code>FIRING</code> after 30 seconds without response (internal service names redacted).</p>
               </figcaption>
             </figure>
 
             <figure class="evidence-card evidence-card-wide avoid-break">
-              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-db-verification.png" data-caption="SI-POTA: Read-only TimescaleDB production audit confirming Watchdog node states (STM32-DLIKES active; STM32-ATA &amp; STM32-GED offline), telemetry schema indexes/FKs, and RBAC roles." aria-label="Zoom TimescaleDB production verification queries">
+              <button type="button" class="zoom-trigger" data-lightbox="assets/sipota-db-verification.png" data-caption="SI-POTA: Read-only TimescaleDB check confirming Watchdog node states (STM32-DLIKES active; STM32-ATA &amp; STM32-GED offline), table indexes/FKs, and RBAC roles." aria-label="Zoom TimescaleDB read-only query check">
                 <img src="assets/sipota-db-verification.png" alt="PostgreSQL and TimescaleDB read-only verification output showing sensor_nodes status active and offline, water_level_readings schema with indexes and foreign keys, and users RBAC table" loading="eager" decoding="sync" width="1064" height="631">
-                <span class="zoom-hint">Inspect database audit</span>
+                <span class="zoom-hint">Inspect database check</span>
               </button>
               <figcaption>
-                <h3>Read-Only TimescaleDB Production Audit</h3>
-                <p>Non-destructive <code>psql</code> verification confirming live Watchdog states (<code>STM32-DLIKES</code> active; <code>STM32-ATA</code> &amp; <code>STM32-GED</code> offline), indexed time-series schema constraints on <code>water_level_readings</code>, and three-tier RBAC (<code>admin</code>, <code>operator</code>, <code>viewer</code>).</p>
+                <h3>Read-Only TimescaleDB Check (<code>psql</code>)</h3>
+                <p>Read-only <code>psql</code> check confirming live Watchdog states (<code>STM32-DLIKES</code> active; <code>STM32-ATA</code> &amp; <code>STM32-GED</code> offline), indexes and foreign keys on <code>water_level_readings</code>, and three RBAC roles (<code>admin</code>, <code>operator</code>, <code>viewer</code>).</p>
               </figcaption>
             </figure>
           </div>
@@ -377,9 +377,9 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-lead">
-        <h2>Ready to Contribute to Structured End-to-End Delivery</h2>
+        <h2>Open for PMO &amp; System Analyst Internships</h2>
         <p>
-          Available for Project Management Officer (PMO) and System Analyst internships, open to WFA and on-site engineering teams.
+          Available for PMO and System Analyst internship roles, open to remote (WFA) or on-site product and engineering teams.
         </p>
       </div>
       <dl class="footer-contacts" aria-label="Direct contact channels">

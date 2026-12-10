@@ -107,7 +107,7 @@
         s4.y,
         s4.x + (compact ? -10 : 12),
         s4.y + (compact ? 18 : 22),
-        compact ? ['S4 Bottleneck (−7.6%)', '18.4% vs 26.0%'] : ['S4 Bottleneck (−7.6%)', '18.4% vs 26.0% Plan'],
+        compact ? ['S4 Delay (−7.6%)', '18.4% vs 26.0%'] : ['S4 Delay (−7.6%)', '18.4% vs 26.0% Plan'],
         '#A61B1B',
         '#FEF2F2',
         '#F5C2C2',
@@ -135,7 +135,7 @@
         s16.y,
         s16.x - 138,
         s16.y + 24,
-        ['S16 Close: 100.0%', 'On-Schedule Delivery'],
+        ['S16 Finish: 100.0%', 'Finished On Time'],
         '#0F5C63',
         '#E8F3F4',
         '#B6D3D6',
@@ -169,7 +169,7 @@
             pointBorderWidth: 1.75
           },
           {
-            label: 'Actual Realization (%)',
+            label: 'Actual Progress (%)',
             data: ACTUAL_DATA,
             borderColor: '#0F5C63',
             backgroundColor: 'rgba(15, 92, 99, 0.08)',
@@ -345,7 +345,7 @@
     drawCallout(
       ctx, xAt(3), yAt(ACTUAL_DATA[3]),
       xAt(3) + (compact ? -10 : 12), yAt(ACTUAL_DATA[3]) + 20,
-      ['S4 Bottleneck (−7.6%)', '18.4% vs 26.0% Plan'],
+      ['S4 Delay (−7.6%)', '18.4% vs 26.0% Plan'],
       '#A61B1B', '#FEF2F2', '#F5C2C2', area
     );
     drawCallout(
@@ -357,7 +357,7 @@
     drawCallout(
       ctx, xAt(15), yAt(ACTUAL_DATA[15]),
       xAt(15) - 142, yAt(ACTUAL_DATA[15]) + 24,
-      ['S16 Close: 100.0%', 'On-Schedule Delivery'],
+      ['S16 Finish: 100.0%', 'Finished On Time'],
       '#0F5C63', '#E8F3F4', '#B6D3D6', area
     );
   }
