@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SI-POTA Vokasi UGM Case Study | Aurell Achmad Madina Hartama</title>
-  <meta name="description" content="QA, SRS gap review &amp; monitoring case study for SI-POTA Vokasi UGM Automated IoT Water Tank Monitoring System across DTEDI, DTK, and DLIKES.">
+  <meta name="description" content="System verification, SRS gap review &amp; monitoring case study for SI-POTA Vokasi UGM Automated IoT Water Tank Monitoring System across DTEDI, DTK, and DLIKES.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@
           <dl class="meta-bar" aria-label="SI-POTA project metadata">
             <div class="meta-cell">
               <dt>Role</dt>
-              <dd>QA &amp; System Monitoring</dd>
+              <dd>System Verification &amp; Monitoring</dd>
             </div>
             <div class="meta-cell">
               <dt>Timeline</dt>
@@ -84,10 +84,10 @@
           </p>
         </div>
 
-        <!-- Dual SA + QA Role -->
+        <!-- Dual Verification + Scope Role -->
         <div class="dual-lens mt-md">
           <section class="lens-column">
-            <h2>System Analysis &amp; QA Role</h2>
+            <h2>System Verification &amp; Monitoring</h2>
             <ul class="structured-points">
               <li>
                 <strong>SRS #46 Offline-Sensor Gap Check:</strong> Compared the backend code against the SRS and spotted a missing edge case: when an STM32 ultrasonic node lost power or LoRa signal, readings stopped arriving while its status stayed active, so campus operators could not tell a sensor was down.
@@ -105,7 +105,7 @@
           </section>
 
           <section class="lens-column">
-            <h2>Scope Control &amp; QA Checks</h2>
+            <h2>Scope Control &amp; Test Checks</h2>
             <ul class="structured-points">
               <li>
                 <strong>Avoiding Duplicate Dashboards:</strong> When teammates asked to add Grafana, I checked for overlap with the Frontend web app and set a clear split: Frontend shows tank levels and device status for campus staff, while Grafana/Prometheus tracks server and data-pipeline health for developers.
@@ -152,7 +152,7 @@
                   <td><code>docker-compose.monitoring.yml</code> capped at <strong>256 MB RAM/container</strong>, <strong>7d / 512 MB</strong> Prometheus retention, and <strong>5 alert rules</strong> (<code>FIRING</code> tested).</td>
                 </tr>
                 <tr>
-                  <td><strong>Build &amp; Data Verification</strong><br><span class="cell-sub">Pre-handover QA check</span></td>
+                  <td><strong>Build &amp; Data Verification</strong><br><span class="cell-sub">Pre-handover check</span></td>
                   <td>Reviewed the production Docker build and ran read-only API and TimescaleDB checks before project handover.</td>
                   <td>Fixed missing <code>docs/openapi.yaml</code> in <code>Dockerfile</code>; <strong>20/20</strong> metrics tests pass; live Postman &amp; <code>psql</code> checks completed.</td>
                 </tr>
@@ -235,7 +235,7 @@
 
               <!-- Owned Reliability & Observability Layer -->
               <rect x="16" y="168" width="928" height="146" rx="6" fill="#E8F3F4" stroke="#0F5C63" stroke-width="1.4"/>
-              <text x="32" y="191" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="#0F5C63">ADDED WATCHDOG, MONITORING &amp; QA LAYER</text>
+              <text x="32" y="191" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="#0F5C63">ADDED WATCHDOG &amp; MONITORING LAYER</text>
 
               <!-- Owned 1: Device Watchdog -->
               <rect x="32" y="206" width="280" height="90" rx="4" fill="#FFFFFF" stroke="#0F5C63" stroke-width="1.5"/>
@@ -290,7 +290,7 @@
                   <td>13-panel auto-provisioned Grafana dashboard + 5 Prometheus alert rules with a 256 MB RAM/container cap.</td>
                 </tr>
                 <tr>
-                  <td><strong>Build Stability &amp; QA Records</strong></td>
+                  <td><strong>Build Stability &amp; Test Records</strong></td>
                   <td>Container crash-loop risk from missing OpenAPI spec file; no saved live API/DB test evidence.</td>
                   <td>Fixed <code>Dockerfile</code>, passed 33/33 automated tests, and saved sanitized live API &amp; TimescaleDB checks.</td>
                 </tr>
